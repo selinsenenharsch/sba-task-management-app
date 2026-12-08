@@ -18,7 +18,7 @@ const filterCategory = document.getElementById('filter-category');
 const feedbackMsg = document.getElementById('feedback-msg');
 const taskList = document.getElementById('task-list');
 
-// 3. Automatically mark past-due tasks as "Overdue"
+// 3
 function checkOverdueTasks() {
   const today = new Date().toISOString().split('T')[0];
   let updated = false;
@@ -33,7 +33,7 @@ function checkOverdueTasks() {
   if (updated) saveTasks();
 }
 
-// 4. Display tasks on the page (applying any active filters)
+// 4. Display tasks on the page 
 function renderTasks(keepFeedback = false) {
   checkOverdueTasks();
   taskList.innerHTML = '';
@@ -64,7 +64,7 @@ function renderTasks(keepFeedback = false) {
     const info = document.createElement('span');
     info.textContent = `${task.name} | ${task.category} | Due: ${task.deadline} | `;
 
-    // Dropdown to update status
+
     const statusSelect = document.createElement('select');
     ['In Progress', 'Completed', 'Overdue'].forEach((status) => {
       const option = document.createElement('option');
@@ -74,7 +74,7 @@ function renderTasks(keepFeedback = false) {
       statusSelect.appendChild(option);
     });
 
-    // Update task object & localStorage when dropdown changes
+
     statusSelect.addEventListener('change', () => {
       task.status = statusSelect.value;
       saveTasks();
@@ -87,7 +87,7 @@ function renderTasks(keepFeedback = false) {
   });
 }
 
-// 5. Add a new task when the form is submitted
+
 taskForm.addEventListener('submit', (e) => {
   e.preventDefault();
 
@@ -105,9 +105,8 @@ taskForm.addEventListener('submit', (e) => {
   renderTasks(true);
 });
 
-// 6. Re-render list when filter dropdowns change
+
 filterStatus.addEventListener('change', () => renderTasks(false));
 filterCategory.addEventListener('change', () => renderTasks(false));
 
-// Show initial tasks on page load
 renderTasks();
