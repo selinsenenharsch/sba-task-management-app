@@ -7,6 +7,7 @@ body {
   max-width: 700px;
   margin: 2rem auto;
   padding: 0 1rem;
+  background-color: paleturquoise;
 }
 
 #task-form,
@@ -40,6 +41,20 @@ body {
   border-radius: 6px;
 }
 
-.status-in-progress { background-color: #e0f2fe; }
-.status-completed   { background-color: #bbf7d0; }
-.status-overdue     { background-color: #fecdd3; }
+.task-item.is-overdue {
+  border-color: #e11d48;
+  background-color: #fff1f2;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+}
+
+.badge-overdue {
+  background-color: #fecdd3;
+  color: #9f1239;
+  font-weight: 600;
+}
